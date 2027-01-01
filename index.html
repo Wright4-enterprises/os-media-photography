@@ -57,10 +57,13 @@
   @media (min-width: 1024px){ .hero-inner::before{ left: 30%; top: 50%; transform: translate(-50%, -50%); } }
   /* Phone: the photo sits on top at 4:3, fading into the page; the text
      starts on that fade, so the car is never under the words. */
-  .hero-photo{ position: relative; margin: 0 calc(-1 * var(--gutter)); aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
-  .hero-photo img{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; opacity: 0; transition: opacity 500ms var(--ease); }
+  .hero-photo{ position: relative; margin: 0 calc(-1 * var(--gutter)); aspect-ratio: 4 / 3; overflow: hidden; }
+  /* The photo itself fades out (a mask, eased over the bottom half), so it
+     melts into the page with no edge or colour step where it ends. */
+  .hero-photo img{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; opacity: 0; transition: opacity 700ms var(--ease);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 74%, rgba(0,0,0,0.2) 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 74%, rgba(0,0,0,0.2) 88%, transparent 100%); }
   .hero-photo img.is-loaded{ opacity: 1; }
-  .hero-photo::after{ content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, rgba(20,18,14,0) 28%); }
   .hero-inner{ position: relative; margin-top: -20px; padding-bottom: 32px; }
   .hero h1{ font-size: clamp(44px, 12.5vw, 96px); }
   .hero .lede{ margin-top: 14px; font-size: 17px; }
@@ -73,9 +76,8 @@
   @media (min-width: 1024px){
     .hero{ padding: 48px 0 0; }
     .hero .wrap{ display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
-    .hero-photo{ margin: 0; aspect-ratio: auto; order: 2; height: min(calc(100svh - var(--header-h) - 48px), 820px); min-height: 560px; border-radius: var(--r-card); }
-    .hero-photo img{ object-position: 50% 50%; }
-    .hero-photo::after{ display: none; }
+    .hero-photo{ margin: 0; aspect-ratio: auto; order: 2; height: min(calc(100svh - var(--header-h) - 48px), 820px); min-height: 560px; border-radius: var(--r-card); background: var(--surface); }
+    .hero-photo img{ object-position: 50% 50%; -webkit-mask-image: none; mask-image: none; }
     .hero-inner{ order: 1; margin: 0; padding: 0; }
     .hero .lede{ font-size: 18px; }
     .hero h1{ font-size: clamp(72px, 6.6vw, 104px); max-width: 9ch; }
