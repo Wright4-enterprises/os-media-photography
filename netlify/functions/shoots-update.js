@@ -1,6 +1,6 @@
 import { getStore } from '@netlify/blobs';
 import { requireAdmin } from '../lib/auth.js';
-import { updateManifest, checkTitle, checkDate } from '../lib/manifest.js';
+import { updateManifest, checkTitle, checkDate, isPhotoKey } from '../lib/manifest.js';
 import { forgetPhotos } from '../lib/cache.js';
 
 export default async (req, context) => {
@@ -19,7 +19,7 @@ export default async (req, context) => {
     return new Response('Invalid request body.', { status: 400 });
   }
 
-  const { shootId, title, date, coverPhoto, featuredPhotos, photoKeys, deletePhotoKey, hidden, archived } = body;
+  const { shootId, title, date, coverPhoto, featuredPhotos, photoKeys, deletePhotoKey, hidden, archived, homePhoto } = body;
 
   if (!shootId) {
     return new Response('A shootId is required.', { status: 400 });
@@ -27,6 +27,9 @@ export default async (req, context) => {
   const invalid = (title !== undefined && checkTitle(title)) || checkDate(date);
   if (invalid) {
     return new Response(invalid, { status: 400 });
+  }
+  if (homePhoto !== undefined && homePhoto !== null && !isPhotoKey(homePhoto)) {
+    return new Response('That home page photo is not a valid photo.', { status: 400 });
   }
 
   const shootsStore = getStore('shoots', { consistency: 'strong' });
@@ -51,6 +54,16 @@ export default async (req, context) => {
     if (hidden !== undefined) shoot.hidden = hidden;
     if (archived !== undefined) shoot.archived = archived;
 
+    // The home page shows ONE photo Owen picks. Picking a new one clears it
+    // from every other shoot in this same write, so there is never more than one.
+    if (homePhoto !== undefined) {
+      if (homePhoto && !shoot.photoKeys.includes(homePhoto)) {
+        return new Response('That photo is not in this shoot.', { status: 400 });
+      }
+      if (homePhoto) manifest.forEach(s => { if (s !== shoot && s.homePhoto) s.homePhoto = null; });
+      shoot.homePhoto = homePhoto || null;
+    }
+
     if (deletePhotoKey) {
       shoot.photoKeys = shoot.photoKeys.filter(k => k !== deletePhotoKey);
       if (shoot.coverPhoto === deletePhotoKey) {
@@ -59,6 +72,7 @@ export default async (req, context) => {
       if (shoot.featuredPhotos) {
         shoot.featuredPhotos = shoot.featuredPhotos.filter(k => k !== deletePhotoKey);
       }
+      if (shoot.homePhoto === deletePhotoKey) shoot.homePhoto = null;
     }
   });
   if (response) return response;

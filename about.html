@@ -46,8 +46,7 @@
     </ul>
     <a class="btn btn-primary header-cta" href="/contact.html">Enquire</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
     </button>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
@@ -125,12 +124,13 @@
 </footer>
 <script src="/assets/site.js"></script>
 <script>
-  // A second featured photo, so About shows the work as well as describing it.
+  // A photo from Owen's second-newest shoot, so About shows different work
+  // from the top of the home page.
   fetch('/.netlify/functions/shoots-list?t=' + Date.now()).then(r => r.json()).then(data => {
-    const keys = [];
-    (data.shoots || []).forEach(s => (s.featuredPhotos || []).forEach(k => keys.push(k)));
-    const key = keys[1] || keys[0];
-    if (key) { const img = document.getElementById('aboutImg'); img.src = photoUrl(key); img.alt = 'A car photographed by Owen Smith'; }
+    const pub = (data.shoots || []).filter(s => !s.hidden && !s.archived && s.photos && s.photos.length)
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const shoot = pub[1] || pub[0];
+    if (shoot) { const img = document.getElementById('aboutImg'); img.src = photoUrl(shoot.coverPhoto); img.alt = shoot.title; }
   }).catch(() => {});
 </script>
 </body>

@@ -37,7 +37,24 @@
 <style>
   /* Hero: the photo is the page. On phones it fills the screen behind the
      headline; from 1024px it sits beside the text as one tall frame. */
-  .hero{ position: relative; isolation: isolate; }
+  /* The moving banner from the old site: same words, one slow loop, the thin
+     amber line moving with it. CSS only, still for reduced motion. */
+  .ticker{ position: relative; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .rev{ height: 3px; background: repeating-linear-gradient(90deg, var(--amber) 0 500px, #C43B3B 650px 750px, var(--amber) 900px 1400px); background-size: 1400px 100%; animation: rev-move 28s linear infinite; }
+  .ticker-track{ display: flex; width: max-content; padding: 11px 0; animation: ticker-move 40s linear infinite; }
+  .ticker-group{ display: flex; flex: none; }
+  .ticker-group span{ display: flex; align-items: center; white-space: nowrap; font: 400 12px/1 var(--meta); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+  .ticker-group span::after{ content: "•"; color: var(--amber); margin: 0 28px; }
+  @keyframes ticker-move{ to{ transform: translate3d(-50%, 0, 0); } }
+  @keyframes rev-move{ to{ background-position: -1400px 0; } }
+  @media (prefers-reduced-motion: reduce){ .ticker-track, .rev{ animation: none; } }
+  .hero{ position: relative; isolation: isolate; overflow: clip; }
+  /* The old site's faint amber glow, back behind the headline. It sits under
+     the photo, so it only warms the dark ground around the words. */
+  .hero-inner::before{ content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: 50%; top: -60px; width: 900px; height: 500px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(212,165,55,0.10), transparent 70%); }
+  @media (min-width: 1024px){ .hero-inner::before{ left: 30%; top: 50%; transform: translate(-50%, -50%); } }
   /* Phone: the photo sits on top at 4:3, fading into the page; the text
      starts on that fade, so the car is never under the words. */
   .hero-photo{ position: relative; margin: 0 calc(-1 * var(--gutter)); aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
@@ -145,8 +162,7 @@
     </ul>
     <a class="btn btn-primary header-cta" href="/contact.html">Enquire</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
     </button>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
@@ -160,6 +176,11 @@
   </nav>
 </header>
 <main id="main">
+<div class="ticker" aria-label="Perth-based automotive photography: meets, private shoots, dealership work">
+  <div class="rev" aria-hidden="true"></div>
+  <div class="ticker-track" aria-hidden="true"><div class="ticker-group"><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span></div><div class="ticker-group"><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span></div></div>
+</div>
+
   <section class="hero">
     <div class="wrap">
       <div class="hero-photo"><img id="heroImg" alt="" fetchpriority="high" decoding="async" onload="photoLoaded(this)" onerror="photoFailed(this)"></div>
@@ -544,19 +565,26 @@
       var shoots = data.shoots || [];
       var pub = shoots.filter(function (s) { return !s.hidden && !s.archived && s.photos && s.photos.length; })
         .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-      // The newest shoot leads: its cover is the hero, captioned with its name,
-      // and "Latest shoots" carries on from the next one, so no photo repeats.
-      var lead = pub[0];
-      if (lead) {
+      // The top photo is the one Owen picks in admin ("Use on home page").
+      // If he hasn't picked one, it's the newest shoot's cover. Latest shoots
+      // then leaves out whichever shoot's cover is already up top.
+      var picked = shoots.filter(function (s) { return s.homePhoto && (s.photoKeys || []).indexOf(s.homePhoto) !== -1; })[0];
+      var heroShoot = picked || pub[0];
+      var heroKey = picked ? picked.homePhoto : (pub[0] && pub[0].coverPhoto);
+      if (heroShoot && heroKey) {
         var img = document.getElementById('heroImg');
-        img.src = photoUrl(lead.coverPhoto);
-        img.alt = lead.title;
-        var cap = document.getElementById('heroCaption');
-        cap.href = '/gallery.html?shoot=' + encodeURIComponent(lead.id);
-        document.getElementById('heroCaptionText').textContent = lead.title + ' · ' + formatDate(lead.date);
-        cap.hidden = false;
+        var fallback = pub[0] && pub[0].coverPhoto !== heroKey ? pub[0].coverPhoto : null;
+        img.onerror = function () { if (fallback) { img.src = photoUrl(fallback); fallback = null; } else { photoFailed(img); } };
+        img.src = photoUrl(heroKey);
+        img.alt = heroShoot.title;
+        if (!heroShoot.hidden && !heroShoot.archived) {
+          var cap = document.getElementById('heroCaption');
+          cap.href = '/gallery.html?shoot=' + encodeURIComponent(heroShoot.id);
+          document.getElementById('heroCaptionText').textContent = heroShoot.title + ' · ' + formatDate(heroShoot.date);
+          cap.hidden = false;
+        }
       }
-      pub = pub.slice(1);
+      pub = pub.filter(function (s) { return !(s === heroShoot && s.coverPhoto === heroKey); });
 
       var grid = document.getElementById('latestShoots');
       grid.removeAttribute('aria-busy');
