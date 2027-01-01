@@ -64,6 +64,9 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 74%, rgba(0,0,0,0.2) 88%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0.5) 74%, rgba(0,0,0,0.2) 88%, transparent 100%); }
   .hero-photo img.is-loaded{ opacity: 1; }
+  .hero-photo img{ position: relative; z-index: 1; }
+  /* On phones the loading shimmer fades out at the bottom like the photo does. */
+  .hero-photo::before{ -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent 100%); mask-image: linear-gradient(to bottom, #000 42%, transparent 100%); }
   .hero-inner{ position: relative; margin-top: -20px; padding-bottom: 32px; }
   .hero h1{ font-size: clamp(44px, 12.5vw, 96px); }
   .hero .lede{ margin-top: 14px; font-size: 17px; }
@@ -78,6 +81,7 @@
     .hero .wrap{ display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
     .hero-photo{ margin: 0; aspect-ratio: auto; order: 2; height: min(calc(100svh - var(--header-h) - 48px), 820px); min-height: 560px; border-radius: var(--r-card); background: var(--surface); }
     .hero-photo img{ object-position: 50% 50%; -webkit-mask-image: none; mask-image: none; }
+    .hero-photo::before{ -webkit-mask-image: none; mask-image: none; }
     .hero-inner{ order: 1; margin: 0; padding: 0; }
     .hero .lede{ font-size: 18px; }
     .hero h1{ font-size: clamp(72px, 6.6vw, 104px); max-width: 9ch; }
@@ -185,7 +189,7 @@
 
   <section class="hero">
     <div class="wrap">
-      <div class="hero-photo"><img id="heroImg" alt="" fetchpriority="high" decoding="async" onload="photoLoaded(this)" onerror="photoFailed(this)"></div>
+      <div class="hero-photo shimmer"><img id="heroImg" alt="" fetchpriority="high" decoding="async" onload="photoLoaded(this)" onerror="photoFailed(this)"></div>
       <div class="hero-inner">
         <h1 class="display enter">Cars shot like they <span class="accent">deserve</span></h1>
         <p class="lede enter enter-2">Owen Smith photographs cars around Perth: meets, private shoots, and listing photos for private sales and dealers.</p>
