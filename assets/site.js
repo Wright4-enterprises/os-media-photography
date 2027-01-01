@@ -27,10 +27,18 @@
   });
 })();
 
-// Called from each photo's onload/onerror. A photo that fails keeps the plain
-// frame background instead of showing the browser's broken-image icon.
-function photoLoaded(img) { img.classList.add('is-loaded'); }
-function photoFailed(img) { img.style.visibility = 'hidden'; }
+// Called from each photo's onload/onerror. The frame around it stops its
+// loading shimmer either way. A photo that fails keeps the plain frame
+// instead of showing the browser's broken-image icon.
+function photoFrame(img) { return img.closest('.shot, .shimmer'); }
+function photoLoaded(img) {
+  img.classList.add('is-loaded');
+  var f = photoFrame(img); if (f) f.classList.add('is-ready');
+}
+function photoFailed(img) {
+  img.style.visibility = 'hidden';
+  var f = photoFrame(img); if (f) f.classList.add('is-ready');
+}
 
 // Shoot titles are typed by Owen and can contain quotes or < >, so escape
 // them before they go into HTML.
