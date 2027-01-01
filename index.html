@@ -41,7 +41,7 @@
      amber line moving with it. CSS only, still for reduced motion. */
   .ticker{ position: relative; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--line); }
   .rev{ height: 3px; background: repeating-linear-gradient(90deg, var(--amber) 0 500px, #C43B3B 650px 750px, var(--amber) 900px 1400px); background-size: 1400px 100%; animation: rev-move 28s linear infinite; }
-  .ticker-track{ display: flex; width: max-content; padding: 11px 0; animation: ticker-move 40s linear infinite; }
+  .ticker-track{ display: flex; width: max-content; padding: 11px 0; animation: ticker-move 200s linear infinite; }
   .ticker-group{ display: flex; flex: none; }
   .ticker-group span{ display: flex; align-items: center; white-space: nowrap; font: 400 12px/1 var(--meta); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
   .ticker-group span::after{ content: "•"; color: var(--amber); margin: 0 28px; }
@@ -180,7 +180,7 @@
 <main id="main">
 <div class="ticker" aria-label="Perth-based automotive photography: meets, private shoots, dealership work">
   <div class="rev" aria-hidden="true"></div>
-  <div class="ticker-track" aria-hidden="true"><div class="ticker-group"><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span></div><div class="ticker-group"><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span></div></div>
+  <div class="ticker-track" aria-hidden="true"><div class="ticker-group"><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span></div><div class="ticker-group"><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span><span>Perth-based automotive photography</span><span>Meets</span><span>Private shoots</span><span>Dealership work</span></div></div>
 </div>
 
   <section class="hero">
