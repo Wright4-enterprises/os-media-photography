@@ -2,310 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>Gallery — OS Media</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-
-<meta name="description" content="Browse the full portfolio of OS Media — automotive photography from car meets, private shoots, and dealership work across Perth, WA.">
-
-<meta property="og:title" content="Gallery — OS Media">
-<meta property="og:description" content="Browse the full portfolio of OS Media — automotive photography from car meets, private shoots, and dealership work across Perth, WA.">
+<meta name="theme-color" content="#14120E">
+<title>Car Photography Gallery, Perth | OS Media</title>
+<meta name="description" content="Every OS Media shoot in one place: car meets, private sessions and listing shoots around Perth, by photographer Owen Smith.">
+<link rel="canonical" href="https://osmediaphotography.com/gallery.html">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Car Photography Gallery, Perth | OS Media">
+<meta property="og:description" content="Every OS Media shoot in one place: car meets, private sessions and listing shoots around Perth, by photographer Owen Smith.">
 <meta property="og:image" content="https://osmediaphotography.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://osmediaphotography.com/gallery.html">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  :root{
-    --asphalt: #15130F;
-    --asphalt-2: #1E1B15;
-    --asphalt-3: #26221A;
-    --chrome: #D8DADE;
-    --chrome-dim: #8A8D93;
-    --white: #F7F5F0;
-    --amber: #D4A537;
-    --amber-deep: #A8790E;
-    --crimson: #C43B3B;
-    --line: #2E2A21;
-  }
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; background:var(--asphalt); color:var(--chrome); font-family:'Inter', sans-serif; }
-  a{ text-decoration:none; }
-  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+  .albums{ display: grid; gap: 32px 16px; grid-template-columns: minmax(0, 1fr); padding-bottom: 96px; }
+  @media (min-width: 641px){ .albums{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; } }
+  @media (min-width: 1024px){ .albums{ grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .album{ text-decoration: none; color: inherit; display: block; min-width: 0; }
+  .album .shot{ aspect-ratio: 4 / 3; }
+  .albums .empty-state{ grid-column: 1 / -1; color: var(--text-2); padding: 48px 0; }
 
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(21,19,15,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:18px 24px;
-    max-width:1100px; margin:0 auto;
-  }
-  .brand{
-    display:flex; align-items:center; gap:10px;
-    font-family:'Oswald', sans-serif; font-weight:700; letter-spacing:0.04em;
-    color:var(--white); font-size:19px; text-transform:uppercase;
-  }
-  .brand span{ color:var(--amber); }
-  .back-link{
-    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--chrome-dim);
-    display:flex; align-items:center; gap:6px;
-    background:none; border:none; cursor:pointer; padding:0;
-  }
-  .back-link:hover{ color:var(--amber); }
-
-  .rev-strip{ height:3px; background:linear-gradient(90deg, var(--amber) 0%, var(--amber) 60%, var(--crimson) 85%, var(--crimson) 100%); }
-
-  /* TAGLINE STRIP */
-  .tagline-strip{
-    background: var(--asphalt-2);
-    border-bottom: 1px solid var(--line);
-    overflow:hidden;
-    padding: 11px 0;
-  }
-  .tagline-track{
-    display:flex; gap:40px; white-space:nowrap; width:max-content;
-    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--chrome-dim);
-  }
-  .tagline-track span{ display:flex; align-items:center; gap:40px; }
-  .tagline-track span::after{ content:'•'; color:var(--amber); margin-left:40px; }
-
-  .page-head{ padding:56px 0 32px; text-align:center; }
-  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; }
-  h1{ font-family:'Oswald', sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(32px,5vw,52px); margin:10px 0; color:var(--white); }
-  .sub{ color:var(--chrome-dim); max-width:520px; margin:0 auto; font-size:16px; line-height:1.5; }
-
-  /* Album grid */
-  .albums{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
-    gap:22px; padding:24px 0 80px;
-  }
-  .album{
-    display:block; cursor:pointer; border:1px solid var(--line); border-radius:8px;
-    background:var(--asphalt-2); overflow:hidden;
-    transition:transform .3s ease, box-shadow .3s ease;
-  }
-  .album:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -20px rgba(0,0,0,0.6); }
-  .album-cover{ aspect-ratio:4/3; overflow:hidden; background:var(--asphalt-3); }
-  .album-cover img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .album-meta{ padding:16px 18px 20px; }
-  .album-title{ font-family:'Oswald', sans-serif; font-weight:600; font-size:19px; color:var(--white); text-transform:uppercase; letter-spacing:0.02em;
-    /* Long meet names stop at 3 lines here; the full name shows on hover and on the shoot page */
-    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
-  .album-info{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--chrome-dim); margin-top:6px; }
-
-  /* Phone-only layout toggle: one big album per row, or two smaller ones */
-  .layout-bar{ display:none; }
+  /* Phone-only layout toggle: one big shoot per row, or two smaller ones */
+  .toolbar{ display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .count{ color: var(--muted); }
   .layout-toggle{
-    width:44px; height:44px; display:grid; place-items:center;
-    background:none; border:none; padding:0; cursor:pointer; color:var(--chrome-dim);
-    opacity:0.5; transition:opacity .2s ease, color .2s ease;
+    width: 44px; height: 44px; display: none; place-items: center; border-radius: var(--r-control);
+    color: var(--text-2); transition: color 160ms var(--ease), background-color 160ms var(--ease);
   }
-  .layout-toggle:active{ opacity:0.8; }
-  @media (hover:hover){ .layout-toggle:hover{ opacity:0.85; } }
-  .layout-toggle svg{ width:20px; height:20px; }
-  @media (max-width:640px){
-    .layout-bar{ display:flex; justify-content:flex-end; margin-bottom:-14px; }
-    .albums.compact{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
-    .albums.compact .album-meta, .albums.compact .skeleton-meta{ padding:10px 10px 12px; }
-    .albums.compact .album-title{ font-size:14px; -webkit-line-clamp:2; }
-    .albums.compact .album-info{ font-size:10.5px; margin-top:4px; }
+  .layout-toggle:active{ background: var(--raised); color: var(--text); }
+  .layout-toggle svg{ width: 20px; height: 20px; }
+  @media (max-width: 640px){
+    .layout-toggle{ display: grid; }
+    .albums.compact{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+    .albums.compact .album .shot{ aspect-ratio: 4 / 5; border-radius: 10px; }
+    .albums.compact .caption .name{ font-size: 14px; }
+    .albums.compact .caption .meta{ font-size: 11px; }
+    .albums.compact .count{ display: none; }
   }
 
-  .empty-state{ text-align:center; padding:60px 20px; color:var(--chrome-dim); }
-  .albums .empty-state{ grid-column:1 / -1; }
-
-  /* Skeleton loading tiles */
-  .skeleton{
-    border:1px solid var(--line); border-radius:8px; background:var(--asphalt-2); overflow:hidden;
-  }
-  .skeleton-cover{
-    aspect-ratio:4/3;
-    background:linear-gradient(100deg, var(--asphalt-3) 30%, #332D22 50%, var(--asphalt-3) 70%);
-    background-size:200% 100%;
-    animation:shimmer 1.6s ease-in-out infinite;
-  }
-  .skeleton-meta{ padding:16px 18px 20px; }
-  .skeleton-line{
-    height:12px; border-radius:3px;
-    background:linear-gradient(100deg, var(--asphalt-3) 30%, #332D22 50%, var(--asphalt-3) 70%);
-    background-size:200% 100%;
-    animation:shimmer 1.6s ease-in-out infinite;
-  }
-  .skeleton-line.title{ width:70%; height:16px; margin-bottom:10px; }
-  .skeleton-line.info{ width:45%; }
-  @keyframes shimmer{
-    0%{ background-position:200% 0; }
-    100%{ background-position:-200% 0; }
-  }
+  .skeleton .shot{ background: var(--surface); }
+  .skeleton .line{ height: 12px; border-radius: 4px; background: var(--surface); margin-top: 14px; width: 60%; }
+  .skeleton .line + .line{ width: 35%; margin-top: 8px; }
 
   /* Single shoot view */
-  #shootView{ display:none; }
-  #shootView.active{ display:block; }
-  #albumsView.hidden{ display:none; }
-  .shoot-head{ padding:40px 0 24px; display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-  .shoot-head-left{ flex:1; min-width:200px; }
-  .shoot-title{ font-family:'Oswald', sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(28px,4vw,42px); color:var(--white); margin:8px 0 4px; overflow-wrap:anywhere; }
-  .shoot-date{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--chrome-dim); }
+  #shootView{ display: none; }
+  #shootView.active{ display: block; }
+  #albumsView.hidden{ display: none; }
+  .shoot-head{ padding: 32px 0 28px; display: grid; gap: 16px; }
+  @media (min-width: 768px){ .shoot-head{ padding: 56px 0 36px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  .back{ display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text-2); font-size: 15px; margin-bottom: 8px; }
+  .back svg{ width: 18px; height: 18px; }
+  @media (hover: hover) and (pointer: fine){ .back:hover{ color: var(--text); } }
+  .shoot-title{ font-size: clamp(40px, 6vw, 72px); overflow-wrap: break-word; }
+  .shoot-meta{ margin-top: 12px; }
+  .share-btn.copied{ box-shadow: inset 0 0 0 1px var(--amber); color: var(--amber); }
 
-  .share-btn{
-    font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--chrome);
-    background:var(--asphalt-2); border:1px solid var(--line); border-radius:6px;
-    padding:10px 16px; cursor:pointer; display:flex; align-items:center; gap:7px;
-    transition:border-color .2s ease, color .2s ease; white-space:nowrap; margin-top:8px;
-  }
-  .share-btn:hover{ border-color:var(--amber); color:var(--amber); }
-  .share-btn.copied{ border-color:var(--amber); color:var(--amber); }
-
-  .photo-grid{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
-    gap:14px; padding:12px 0 80px;
-  }
-  .photo-grid .frame{
-    display:block; aspect-ratio:4/5; border-radius:6px; overflow:hidden; border:1px solid var(--line);
-    background:var(--asphalt-2); cursor:pointer;
-  }
-  .photo-grid .frame img{
-    width:100%; height:100%; object-fit:cover; display:block;
-    transition:transform .5s cubic-bezier(.16,1,.3,1);
-  }
-  .photo-grid .frame:hover img{ transform:scale(1.06); }
+  .photo-grid{ display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 96px; }
+  @media (min-width: 768px){ .photo-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+  .photo-grid .shot{ aspect-ratio: 4 / 5; border-radius: 8px; cursor: zoom-in; }
 
   /* Lightbox */
-  #lightbox{
-    position:fixed; inset:0; background:rgba(10,9,7,0.96); z-index:200;
-    display:none; align-items:center; justify-content:center; padding:40px;
-  }
-  #lightbox.active{ display:flex; animation:lbIn .2s cubic-bezier(.23,1,.32,1); }
-  @keyframes lbIn{ from{ opacity:0; } to{ opacity:1; } }
-  #lightbox img{ max-width:100%; max-height:100%; border-radius:4px; box-shadow:0 30px 60px rgba(0,0,0,0.6); }
-  .lb-close, .lb-prev, .lb-next{
-    position:absolute; background:rgba(255,255,255,0.06); border:1px solid var(--line);
-    color:var(--white); width:44px; height:44px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px;
-    font-family:inherit; padding:0; line-height:1;
-    transition:background .2s ease;
-  }
-  .lb-close:hover, .lb-prev:hover, .lb-next:hover{ background:rgba(212,165,55,0.2); }
-  .lb-close{ top:20px; right:20px; }
-  .lb-prev{ left:20px; top:50%; transform:translateY(-50%); }
-  .lb-next{ right:20px; top:50%; transform:translateY(-50%); }
-  .lb-counter{
-    position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
-    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--chrome-dim);
-    background:rgba(21,19,15,0.7); border:1px solid var(--line); border-radius:20px;
-    padding:6px 16px;
-  }
-
-  footer{ text-align:center; padding:32px 0; color:var(--chrome-dim); font-family:'JetBrains Mono', monospace; font-size:12px; border-top:1px solid var(--line); }
-
-  .loading{ text-align:center; padding:60px 20px; color:var(--chrome-dim); font-family:'JetBrains Mono', monospace; font-size:13px; }
-</style>
-<style>
-  /* Shared polish (same block on every page) */
-  /* Visible focus ring for keyboard users; mouse and touch clicks don't show it */
-  :focus-visible{ outline:2px solid #D4A537; outline-offset:3px; }
-  /* Buttons dip slightly when pressed so a tap feels heard */
-  .btn, .btn-primary, .btn-secondary, .nav-cta, .instagram-follow-btn, .share-btn, .toast-undo-btn{
-    -webkit-tap-highlight-color: transparent;
-  }
-  .btn:active, .btn-primary:active, .btn-secondary:active, .nav-cta:active,
-  .instagram-follow-btn:active, .share-btn:active, .toast-undo-btn:active{
-    transform:scale(0.97);
-  }
-  /* Phones have no hover: without this, a tapped photo stays lifted and zoomed */
-  @media (hover: none){
-    .frame:hover, .album:hover, .btn-primary:hover, .btn-secondary:hover{ transform:none; }
-    .frame:hover img, .photo-grid .frame:hover img{ transform:none; }
-  }
-  /* Less motion when the device asks for it: no looping animations or hover
-     movement. Colour and fade changes stay, since they help show state. */
-  @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
-    .frame:hover, .album:hover, .btn-primary:hover, .btn-secondary:hover, .frame:hover img{ transform:none !important; }
-  }
+  #lightbox{ position: fixed; inset: 0; z-index: 200; background: rgba(12,11,9,0.97); display: none; align-items: center; justify-content: center; padding: 64px 16px; }
+  #lightbox.active{ display: flex; animation: lbIn 200ms var(--ease); }
+  @keyframes lbIn{ from{ opacity: 0; } }
+  #lightbox img{ max-width: 100%; max-height: 100%; border-radius: 6px; }
+  .lb-btn{ position: absolute; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 999px;
+    background: rgba(239,233,222,0.08); color: var(--text); transition: background-color 160ms var(--ease); }
+  .lb-btn svg{ width: 22px; height: 22px; }
+  @media (hover: hover) and (pointer: fine){ .lb-btn:hover{ background: rgba(239,233,222,0.16); } }
+  .lb-close{ top: max(12px, env(safe-area-inset-top)); right: 12px; }
+  .lb-prev{ left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-next{ right: 12px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 640px){ .lb-prev, .lb-next{ top: auto; bottom: max(16px, env(safe-area-inset-bottom)); transform: none; } }
+  .lb-counter{ position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: var(--text-2); }
 </style>
 </head>
 <body>
-
-<header>
-  <nav>
-    <a class="brand" href="index.html">
-      <svg width="24" height="18" viewBox="0 0 32 24" fill="none">
-        <path d="M2 20 L14 4" stroke="#D4A537" stroke-width="2" stroke-linecap="round"/>
-        <path d="M10 20 L22 4" stroke="#D4A537" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-        <path d="M18 20 L30 4" stroke="#D4A537" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
-      </svg>
-      OS <span>MEDIA</span>
-    </a>
-
-    <a class="back-link" href="index.html">&larr; Back to home</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="OS Media home"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 20 L14 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round"/><path d="M10 20 L22 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/><path d="M18 20 L30 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/></svg>OS <span>Media</span></a>
+    <ul class="nav">
+      <li><a href="/gallery.html" aria-current="page">Work</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/faq.html">FAQs</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary header-cta" href="/contact.html">Enquire</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/gallery.html">Work</a>
+    <a href="/#services">Services</a>
+    <a href="/about.html">About</a>
+    <a href="/faq.html">FAQs</a>
+    <a href="/contact.html">Contact</a>
+    <a class="btn btn-primary" href="/contact.html">Enquire about a shoot</a>
   </nav>
-  <div class="rev-strip"></div>
 </header>
-
-<div class="tagline-strip">
-  <div class="wrap">
-    <div class="tagline-track">
-      <span>Perth-based automotive photography</span>
-      <span>Meets</span>
-      <span>Private shoots</span>
-      <span>Dealership work</span>
-    </div>
-  </div>
-</div>
-
-<div id="albumsView">
-  <div class="wrap">
-    <div class="page-head">
-      <div class="eyebrow">The full archive</div>
-      <h1>GALLERY</h1>
-      <p class="sub">Every job OS Media has shot, kept together by shoot — meets, private sessions, and everything in between.</p>
-    </div>
-    <div class="layout-bar">
-      <button type="button" class="layout-toggle" id="layoutToggle" onclick="toggleLayout()" aria-pressed="false" aria-label="Show two shoots per row"></button>
-    </div>
-    <div id="albumsGrid" class="albums"></div>
-  </div>
-</div>
-
-<div id="shootView">
-  <div class="wrap">
-    <div class="shoot-head">
-      <div class="shoot-head-left">
-        <button class="back-link" onclick="closeShoot()">&larr; All shoots</button>
-        <div class="shoot-title" id="shootTitle"></div>
-        <div class="shoot-date" id="shootDate"></div>
+<main id="main">
+  <div id="albumsView">
+    <div class="wrap">
+      <div class="page-intro">
+        <h1 class="display enter">Every <span class="accent">shoot</span></h1>
+        <p class="lede enter enter-2">Meets, private sessions and listing shoots around Perth, kept together by shoot. Newest first.</p>
       </div>
-      <button class="share-btn" id="shareBtn" onclick="shareShoot()">
-        <span id="shareBtnText">&#128279; Share this shoot</span>
-      </button>
+      <div class="toolbar">
+        <span class="meta count" id="shootCount"></span>
+        <button type="button" class="layout-toggle" id="layoutToggle" onclick="toggleLayout()" aria-pressed="false" aria-label="Show two shoots per row"></button>
+      </div>
+      <div id="albumsGrid" class="albums"></div>
     </div>
-    <div id="shootGrid" class="photo-grid"></div>
   </div>
-</div>
+
+  <div id="shootView">
+    <div class="wrap">
+      <div class="shoot-head">
+        <div>
+          <button class="back" type="button" onclick="closeShoot()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All shoots</button>
+          <h2 class="display shoot-title" id="shootTitle"></h2>
+          <div class="meta shoot-meta" id="shootDate"></div>
+        </div>
+        <button class="btn btn-secondary share-btn" id="shareBtn" type="button" onclick="shareShoot()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="shareBtnText">Share this shoot</span></button>
+      </div>
+      <div id="shootGrid" class="photo-grid"></div>
+    </div>
+  </div>
+</main>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-  <button type="button" class="lb-prev" onclick="navLightbox(-1)" aria-label="Previous photo">&#8249;</button>
-  <img id="lightboxImg" src="" alt="">
-  <button type="button" class="lb-next" onclick="navLightbox(1)" aria-label="Next photo">&#8250;</button>
-  <div class="lb-counter" id="lbCounter"></div>
+  <button type="button" class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" onclick="navLightbox(-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+  <img id="lightboxImg" alt="">
+  <button type="button" class="lb-btn lb-next" onclick="navLightbox(1)" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div class="lb-counter meta" id="lbCounter"></div>
 </div>
 
-<footer>OS Media — Owen Smith · ABN 49 778 330 676 · Perth, WA</footer>
-
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="OS Media home"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 20 L14 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round"/><path d="M10 20 L22 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/><path d="M18 20 L30 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/></svg>OS <span>Media</span></a>
+        <p>Car photography by Owen Smith. Meets, private shoots and photos for selling, around Perth.</p>
+      </div>
+      <div>
+        <div class="footer-title">Pages</div>
+        <ul class="footer-links">
+          <li><a href="/gallery.html">Work</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/faq.html">FAQs</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom meta">
+      <span>&copy; <span class="copy-year">2027</span> OS Media, Owen Smith. <span class="nw">ABN 49 778 330 676</span></span>
+      <span>Perth, Western Australia</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
 <script>
   let allShoots = [];
   let currentPhotos = [];
@@ -335,20 +212,17 @@
   applyLayout(savedLayout === 'compact');
 
   function renderSkeletons(count){
-    const grid = document.getElementById('albumsGrid');
     let html = '';
     for(let i = 0; i < count; i++){
-      html += `
-        <div class="skeleton">
-          <div class="skeleton-cover"></div>
-          <div class="skeleton-meta">
-            <div class="skeleton-line title"></div>
-            <div class="skeleton-line info"></div>
-          </div>
-        </div>
-      `;
+      html += '<div class="skeleton" aria-hidden="true"><div class="shot" style="aspect-ratio:4/3"></div><div class="line"></div><div class="line"></div></div>';
     }
-    grid.innerHTML = html;
+    document.getElementById('albumsGrid').innerHTML = html;
+  }
+
+  // Newest shoot first, so the latest work is what people see.
+  function publicShoots(list){
+    return (list || []).filter(s => !s.hidden && !s.archived && s.photos && s.photos.length > 0)
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   }
 
   async function loadShoots(){
@@ -365,7 +239,7 @@
     }
     // A shoot with every photo deleted has nothing to show, so keep it off
     // the public gallery rather than showing a broken cover and an empty page.
-    allShoots = dynamicShoots.filter(s => !s.hidden && !s.archived && s.photos && s.photos.length > 0);
+    allShoots = publicShoots(dynamicShoots);
     renderAlbums();
   }
 
@@ -377,68 +251,67 @@
       const res = await fetch('/.netlify/functions/shoots-list?t=' + Date.now());
       if(!res.ok) return;
       const data = await res.json();
-      allShoots = (data.shoots || []).filter(s => !s.hidden && !s.archived && s.photos && s.photos.length > 0);
+      allShoots = publicShoots(data.shoots);
       if(!document.getElementById('albumsView').classList.contains('hidden')) renderAlbums();
     }catch(e){}
   }
   window.addEventListener('pageshow', e => { if(e.persisted) refreshShoots(); });
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') refreshShoots(); });
 
-  // Shoot titles are typed by Owen and can contain quotes or < >, so escape
-  // them before they go into HTML.
-  function esc(str){
-    return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
-  // If a photo file is missing, show the empty tile background instead of the
-  // browser's broken-image icon.
-  function hideBroken(img){ img.style.visibility = 'hidden'; }
-
-  // "2026-09-06" -> "6 Sept 2026", the way people here read dates.
-  function formatDate(date){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return date || '';
-    return new Date(date + 'T00:00:00Z').toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
-  }
+  function photoCount(n){ return n + (n === 1 ? ' photo' : ' photos'); }
 
   function renderAlbums(){
     const grid = document.getElementById('albumsGrid');
+    const count = document.getElementById('shootCount');
     if(allShoots.length === 0){
-      grid.innerHTML = '<div class="empty-state">No shoots yet — check back soon.</div>';
+      count.textContent = '';
+      grid.innerHTML = '<div class="empty-state">New shoots are on the way. Check back soon.</div>';
       return;
     }
+    count.textContent = allShoots.length + (allShoots.length === 1 ? ' shoot' : ' shoots');
     grid.innerHTML = allShoots.map(shoot => `
       <a class="album" href="?shoot=${esc(encodeURIComponent(shoot.id))}" onclick="event.preventDefault(); openShoot('${esc(shoot.id)}')">
-        <div class="album-cover"><img src="${esc(shoot.coverPhoto ? '/.netlify/functions/photo?key=' + encodeURIComponent(shoot.coverPhoto) : shoot.photos[0])}" alt="${esc(shoot.title)}" loading="lazy" onerror="hideBroken(this)"></div>
-        <div class="album-meta">
-          <div class="album-title" title="${esc(shoot.title)}">${esc(shoot.title)}</div>
-          <div class="album-info">${[formatDate(shoot.date), shoot.photos.length + ' photo' + (shoot.photos.length === 1 ? '' : 's')].filter(Boolean).map(esc).join(' · ')}</div>
-        </div>
+        <div class="shot"><img src="${esc(shoot.coverPhoto ? photoUrl(shoot.coverPhoto) : shoot.photos[0])}" alt="${esc(shoot.title)}" loading="lazy" decoding="async" onload="photoLoaded(this)" onerror="photoFailed(this)"></div>
+        <div class="caption"><span class="name" title="${esc(shoot.title)}">${esc(shoot.title)}</span><span class="meta">${[formatDate(shoot.date), photoCount(shoot.photos.length)].filter(Boolean).map((t, i) => '<span class="nw' + (i ? ' count' : '') + '">' + (i ? ' · ' : '') + esc(t) + '</span>').join('')}</span></div>
       </a>
     `).join('');
   }
 
-  function openShoot(id){
+  function openShoot(id, push = true){
     const shoot = allShoots.find(s => s.id === id);
     if(!shoot) return;
     document.getElementById('shootTitle').textContent = shoot.title;
-    document.getElementById('shootDate').textContent = formatDate(shoot.date);
-    document.getElementById('shareBtnText').innerHTML = '&#128279; Share this shoot';
+    document.getElementById('shootDate').textContent = [formatDate(shoot.date), photoCount(shoot.photos.length)].filter(Boolean).join(' · ');
+    document.getElementById('shareBtnText').textContent = 'Share this shoot';
     document.getElementById('shareBtn').classList.remove('copied');
     document.getElementById('shootGrid').innerHTML = shoot.photos.map((src, i) => `
-      <a class="frame" href="${esc(src)}" onclick="event.preventDefault(); openLightbox('${esc(id)}', ${i})"><img src="${esc(src)}" alt="${esc(shoot.title)}" loading="lazy" decoding="async" onerror="hideBroken(this)"></a>
+      <a class="shot" href="${esc(src)}" onclick="event.preventDefault(); openLightbox('${esc(id)}', ${i})" aria-label="Open photo ${i + 1} of ${shoot.photos.length}"><img src="${esc(src)}" alt="${esc(shoot.title)}" loading="lazy" decoding="async" onload="photoLoaded(this)" onerror="photoFailed(this)"></a>
     `).join('');
     document.getElementById('albumsView').classList.add('hidden');
     document.getElementById('shootView').classList.add('active');
+    document.title = shoot.title + ' | OS Media';
     window.scrollTo(0,0);
-    history.pushState({shoot:id}, '', '?shoot=' + encodeURIComponent(id));
+    if(push) history.pushState({shoot:id}, '', '?shoot=' + encodeURIComponent(id));
   }
 
   function closeShoot(){
     document.getElementById('shootView').classList.remove('active');
     document.getElementById('albumsView').classList.remove('hidden');
+    document.title = 'Car Photography Gallery, Perth | OS Media';
     window.scrollTo(0,0);
     history.pushState({}, '', 'gallery.html');
   }
+
+  // The phone's Back button moves between a shoot and the list too.
+  window.addEventListener('popstate', () => {
+    const id = new URLSearchParams(location.search).get('shoot');
+    if(id && allShoots.some(s => s.id === id)){ openShoot(id, false); }
+    else if(document.getElementById('shootView').classList.contains('active')){
+      document.getElementById('shootView').classList.remove('active');
+      document.getElementById('albumsView').classList.remove('hidden');
+      document.title = 'Car Photography Gallery, Perth | OS Media';
+    }
+  });
 
   function shareShoot(){
     const url = window.location.href;
@@ -451,10 +324,10 @@
     }
 
     navigator.clipboard.writeText(url).then(() => {
-      btnText.innerHTML = '&#10003; Link copied!';
+      btnText.textContent = 'Link copied';
       btn.classList.add('copied');
       setTimeout(() => {
-        btnText.innerHTML = '&#128279; Share this shoot';
+        btnText.textContent = 'Share this shoot';
         btn.classList.remove('copied');
       }, 2000);
     }).catch(() => {
@@ -468,7 +341,7 @@
     currentPhotos = shoot.photos;
     currentIndex = index;
     document.getElementById('lightboxImg').src = currentPhotos[currentIndex];
-    document.getElementById('lightboxImg').alt = shoot.title;
+    document.getElementById('lightboxImg').alt = shoot.title + ', photo ' + (currentIndex + 1);
     document.getElementById('lbCounter').textContent = (currentIndex+1) + ' / ' + currentPhotos.length;
     lightboxOpener = document.activeElement;
     document.getElementById('lightbox').classList.add('active');
@@ -510,34 +383,9 @@
     loadShoots().then(() => {
       const params = new URLSearchParams(window.location.search);
       const shootId = params.get('shoot');
-      if(shootId) openShoot(shootId);
+      if(shootId) openShoot(shootId, false);
     });
   });
-
-  (function(){
-    var track = document.querySelector('.tagline-track');
-    if(!track) return;
-    // People who've asked their device for less motion get a still strip.
-    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    track.innerHTML = track.innerHTML + track.innerHTML;
-
-    var pos = 0;
-    var speed = 0.5;
-    var halfWidth = track.scrollWidth / 2;
-
-    function tick(){
-      pos -= speed;
-      if(Math.abs(pos) >= halfWidth){
-        pos = 0;
-      }
-      track.style.transform = 'translateX(' + pos + 'px)';
-      requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
-  })();
 </script>
-
 </body>
 </html>
