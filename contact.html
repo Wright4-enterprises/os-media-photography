@@ -2,334 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>Contact — OS Media</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-
-<meta name="description" content="Get in touch with OS Media — Perth-based automotive photographer Owen Smith. Car meets, private shoots, and dealership enquiries welcome.">
-
-<meta property="og:title" content="Contact — OS Media">
-<meta property="og:description" content="Get in touch with OS Media — Perth-based automotive photographer Owen Smith. Car meets, private shoots, and dealership enquiries welcome.">
+<meta name="theme-color" content="#14120E">
+<title>Contact | OS Media, Car Photographer in Perth</title>
+<meta name="description" content="Enquire about a car shoot in Perth with Owen Smith: car meets, private shoots, listing photos and dealership work.">
+<link rel="canonical" href="https://osmediaphotography.com/contact.html">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Contact | OS Media, Car Photographer in Perth">
+<meta property="og:description" content="Enquire about a car shoot in Perth with Owen Smith: car meets, private shoots, listing photos and dealership work.">
 <meta property="og:image" content="https://osmediaphotography.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://osmediaphotography.com/contact.html">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  :root{
-    --asphalt: #15130F;
-    --asphalt-2: #1E1B15;
-    --asphalt-3: #26221A;
-    --chrome: #D8DADE;
-    --chrome-dim: #8A8D93;
-    --amber: #D4A537;
-    --amber-deep: #A8790E;
-    --crimson: #C43B3B;
-    --white: #F7F5F0;
-    --line: #35312688;
+  .contact-grid{ display: grid; gap: 48px; padding-bottom: 96px; }
+  @media (min-width: 960px){ .contact-grid{ grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 72px; align-items: start; } }
+  .form{ display: grid; gap: 24px; }
+  .field{ display: grid; gap: 8px; }
+  .field label, .field legend{ font-size: 15px; font-weight: 500; color: var(--text); }
+  .field .hint{ font-size: 14px; color: var(--muted); font-weight: 400; }
+  .field input, .field textarea{
+    width: 100%; min-height: 52px; padding: 14px 16px; border-radius: var(--r-control);
+    background: var(--surface); border: 1px solid var(--line-strong); color: var(--text); font-size: 16px;
+    transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background: var(--asphalt);
-    color: var(--chrome);
-    font-family:'Inter', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing: antialiased;
+  .field textarea{ min-height: 132px; resize: vertical; line-height: 1.5; }
+  .field input:focus, .field textarea:focus{ outline: none; border-color: var(--amber); background: #201C17; }
+  .field input::placeholder, .field textarea::placeholder{ color: var(--muted); opacity: 1; }
+  .field [aria-invalid="true"]{ border-color: var(--danger); }
+  .two{ display: grid; gap: 24px; }
+  @media (min-width: 600px){ .two{ grid-template-columns: 1fr 1fr; } }
+  fieldset{ border: 0; }
+  fieldset legend{ margin-bottom: 10px; }
+  .chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip input{ position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip span{
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-2); font-size: 15px; cursor: pointer;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
   }
-  a{color:inherit;}
-  .wrap{max-width: 1080px; margin:0 auto; padding: 0 28px;}
+  .chip input:checked + span{ background: rgba(212,165,55,0.14); box-shadow: inset 0 0 0 1px var(--amber); color: var(--text); }
+  .chip input:focus-visible + span{ outline: 2px solid var(--amber); outline-offset: 3px; }
+  .error{ color: #F08A8D; font-size: 14px; }
+  .error:empty{ display: none; }
+  .form .btn{ justify-self: start; }
+  @media (max-width: 599px){ .form .btn{ justify-self: stretch; } }
+  .form-note{ font-size: 14px; color: var(--muted); max-width: 52ch; }
+  .sent{ display: none; padding: 20px; border-radius: var(--r-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .sent.show{ display: block; }
+  .sent p{ color: var(--text-2); margin-top: 6px; }
 
-  nav{
-    position: sticky; top:0; z-index:50;
-    background: rgba(21,19,15,0.85);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:18px 28px;}
-  .brand{
-    font-family:'Oswald', sans-serif;
-    font-weight:700;
-    font-size: 19px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    text-decoration:none;
-  }
-  .brand span{color: var(--amber);}
-  .navlinks{display:none; gap:30px; font-size:13.5px; font-weight:500; list-style:none; text-transform:uppercase; letter-spacing:0.04em;}
-  .navlinks a{
-    text-decoration:none; color:var(--chrome-dim); transition:color .25s ease;
-    position: relative; padding-bottom: 2px;
-  }
-  .navlinks a:hover{color:var(--white);}
-  @media(min-width:700px){.navlinks{display:flex;}}
-  .nav-cta{
-    background: var(--amber); color:var(--asphalt);
-    padding:9px 18px; border-radius:3px;
-    font-size:13px; font-weight:600; text-decoration:none;
-    text-transform:uppercase; letter-spacing:0.03em;
-    white-space:nowrap;
-    transition: background .25s ease;
-  }
-  .nav-cta:hover{ background: #E3B84A; }
-  .nav-right{ display:flex; align-items:center; gap:14px; }
-  .hamburger{
-    display:flex; flex-direction:column; justify-content:center; gap:5px;
-    width:32px; height:32px; background:none; border:none; cursor:pointer; padding:0;
-  }
-  @media(min-width:700px){ .hamburger{ display:none; } }
-  .hamburger span{
-    display:block; width:100%; height:2px; background:var(--white);
-    transition: transform .25s ease, opacity .25s ease;
-  }
-  .hamburger.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2){ opacity:0; }
-  .hamburger.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
-  .mobile-menu{
-    display:flex; flex-direction:column;
-    background: var(--asphalt-2); border-bottom:1px solid var(--line);
-    max-height:0; overflow:hidden; transition: max-height .3s ease;
-  }
-  .mobile-menu.open{ max-height:300px; }
-  @media(min-width:700px){ .mobile-menu{ display:none !important; } }
-  .mobile-menu a{
-    display:block; padding:16px 28px; color:var(--chrome-dim);
-    text-decoration:none; font-size:14px; text-transform:uppercase; letter-spacing:0.04em;
-    border-top:1px solid var(--line);
-  }
-  .mobile-menu a:hover{ color:var(--white); }
-  .mobile-menu .nav-cta{ margin:14px 28px 18px; text-align:center; }
-
-  .rev-strip{
-    height: 3px; width: 100%;
-    background: linear-gradient(90deg, var(--amber) 0%, var(--amber) 60%, var(--crimson) 85%, var(--crimson) 100%);
-  }
-
-  header.top{ padding: 56px 0 36px; text-align:center; }
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.16em;
-    text-transform:uppercase; color:var(--amber); margin-bottom:16px;
-  }
-  h1{
-    font-family:'Oswald', sans-serif; font-weight:700; text-transform:uppercase;
-    font-size: clamp(30px, 6vw, 44px); color:var(--white); letter-spacing:0.01em; margin-bottom:14px;
-  }
-  header.top p{ color:var(--chrome-dim); font-size:15px; max-width:52ch; margin:0 auto; }
-
-  .section{padding: 48px 0 72px;}
-  h2{
-    font-family:'Oswald', sans-serif; font-weight:600; text-transform:uppercase;
-    font-size: clamp(20px, 3.4vw, 26px); letter-spacing:0.01em; color: var(--white); margin-bottom:14px;
-  }
-  .section p{ font-size:14.5px; color:var(--chrome-dim); max-width:70ch; margin-bottom:16px; }
-  .section ul, .section ol{ margin:0 0 16px 20px; color:var(--chrome-dim); font-size:14.5px; }
-  .section li{ margin-bottom:8px; }
-  .section a.inline-link{ color:var(--amber); text-decoration:underline; }
-
-  .legal-block{ margin-bottom:36px; }
-  .legal-block:last-child{ margin-bottom:0; }
-  .updated-note{
-    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--chrome-dim);
-    margin-bottom:36px; text-transform:uppercase; letter-spacing:0.05em;
-  }
-
-  .faq-item{ border-bottom:1px solid var(--line); padding:20px 0; }
-  .faq-item:first-child{ padding-top:0; }
-  .faq-q{
-    font-family:'Oswald', sans-serif; font-weight:600; font-size:15.5px; color:var(--white);
-    text-transform:uppercase; letter-spacing:0.01em; margin-bottom:8px;
-  }
-  .faq-a{ font-size:14.5px; color:var(--chrome-dim); }
-
-  .contact-band{
-    background: linear-gradient(135deg, var(--asphalt-2), var(--asphalt-3));
-    border: 1px solid var(--line); border-radius: 12px; padding: 40px 32px; text-align:center;
-  }
-  .contact-band h2{ margin-bottom:10px; }
-  .contact-band p{ font-size:14.5px; color:var(--chrome-dim); margin-bottom:24px; max-width:none; }
-  .contact-links{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  .btn-primary{
-    background: var(--amber); color:var(--asphalt); padding:14px 28px; border-radius:3px;
-    text-decoration:none; font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:0.03em;
-    display: inline-block; transition: background .25s ease;
-  }
-  .btn-primary:hover{ background: #E3B84A; }
-  .btn-secondary{
-    border:1.5px solid var(--chrome-dim); color:var(--white); padding:12.5px 26px; border-radius:3px;
-    text-decoration:none; font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:0.03em;
-    display: inline-block; transition: border-color .25s ease;
-  }
-  .btn-secondary:hover{ border-color: var(--amber); }
-  .about-plate{
-    font-family:'JetBrains Mono', monospace; font-size:12.5px; color: var(--asphalt);
-    background: var(--chrome); border-radius:5px; padding: 10px 16px; display:inline-block;
-    letter-spacing:0.08em; white-space:nowrap; margin-top:20px;
-  }
-
-  footer{
-    border-top:1px solid var(--line);
-    padding: 48px 0 32px;
-    font-size:12.5px; color: var(--chrome-dim);
-  }
-  .footer-grid{ display:grid; gap:32px; margin-bottom:32px; grid-template-columns: 1fr; }
-  @media(min-width:700px){ .footer-grid{ grid-template-columns: 1.4fr 1fr 1fr; } }
-  .footer-brand{ font-family:'Oswald', sans-serif; font-weight:700; font-size:16px; color:var(--white); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px; }
-  .footer-brand span{ color:var(--amber); }
-  .footer-desc{ font-size:13px; color:var(--chrome-dim); max-width:32ch; text-transform:none; letter-spacing:normal; }
-  .footer-col-title{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); margin-bottom:14px; }
-  .footer-links{ list-style:none; display:flex; flex-direction:column; gap:10px; }
-  .footer-links a{ color:var(--chrome-dim); text-decoration:none; font-size:13px; text-transform:none; letter-spacing:normal; transition:color .2s ease; }
-  .footer-links a:hover{ color:var(--amber); }
-  .footer-bottom{
-    border-top:1px solid var(--line); padding-top:20px;
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
-    font-size:11.5px; color:var(--chrome-dim); text-transform:uppercase; letter-spacing:0.04em;
-  }
-  ::selection{background: var(--amber); color: var(--asphalt);}
-</style>
-<style>
-  /* Shared polish (same block on every page) */
-  /* Visible focus ring for keyboard users; mouse and touch clicks don't show it */
-  :focus-visible{ outline:2px solid #D4A537; outline-offset:3px; }
-  /* Buttons dip slightly when pressed so a tap feels heard */
-  .btn, .btn-primary, .btn-secondary, .nav-cta, .instagram-follow-btn, .share-btn, .toast-undo-btn{
-    -webkit-tap-highlight-color: transparent;
-  }
-  .btn:active, .btn-primary:active, .btn-secondary:active, .nav-cta:active,
-  .instagram-follow-btn:active, .share-btn:active, .toast-undo-btn:active{
-    transform:scale(0.97);
-  }
-  /* Phones have no hover: without this, a tapped photo stays lifted and zoomed */
-  @media (hover: none){
-    .frame:hover, .album:hover, .btn-primary:hover, .btn-secondary:hover{ transform:none; }
-    .frame:hover img, .photo-grid .frame:hover img{ transform:none; }
-  }
-  /* Less motion when the device asks for it: no looping animations or hover
-     movement. Colour and fade changes stay, since they help show state. */
-  @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
-    .frame:hover, .album:hover, .btn-primary:hover, .btn-secondary:hover, .frame:hover img{ transform:none !important; }
-  }
+  .direct{ display: grid; gap: 28px; }
+  .direct h2{ font: 500 15px/1.4 var(--body); color: var(--muted); margin-bottom: 10px; }
+  .email-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .email-row a{ display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; color: var(--text); text-decoration-color: rgba(212,165,55,0.5); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .copy-btn{ display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: var(--r-control);
+    color: var(--text-2); font-size: 14px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .copy-btn svg{ width: 16px; height: 16px; }
+  .copy-btn.done{ color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+  .direct .facts-list{ list-style: none; color: var(--text-2); display: grid; gap: 10px; }
 </style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg width="24" height="18" viewBox="0 0 32 24" fill="none">
-        <path d="M2 20 L14 4" stroke="#D4A537" stroke-width="2" stroke-linecap="round"/>
-        <path d="M10 20 L22 4" stroke="#D4A537" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-        <path d="M18 20 L30 4" stroke="#D4A537" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
-      </svg>
-      OS <span>MEDIA</span>
-    </a>
-    <ul class="navlinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="faq.html">FAQs</a></li>
-      <li><a href="contact.html">Contact</a></li>
+    <a class="brand" href="/" aria-label="OS Media home"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 20 L14 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round"/><path d="M10 20 L22 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/><path d="M18 20 L30 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/></svg>OS <span>Media</span></a>
+    <ul class="nav">
+      <li><a href="/gallery.html">Work</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/faq.html">FAQs</a></li>
+      <li><a href="/contact.html" aria-current="page">Contact</a></li>
     </ul>
-    <div class="nav-right">
-      <a class="nav-cta" href="mailto:osmedia1@outlook.com?subject=Shoot Enquiry">Get in touch</a>
-      <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <a class="btn btn-primary header-cta" href="/contact.html">Enquire</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Home</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="about.html">About</a>
-    <a href="faq.html">FAQs</a>
-    <a href="contact.html">Contact</a>
-    <a class="nav-cta" href="mailto:osmedia1@outlook.com?subject=Shoot Enquiry">Get in touch</a>
-  </div>
-</nav>
-<div class="rev-strip"></div>
-
-<header class="top wrap">
-  <div class="eyebrow">Contact</div>
-  <h1>Get in touch</h1>
-  <p>Got a car worth shooting, a dealership enquiry, or just a question? Reach out below.</p>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/gallery.html">Work</a>
+    <a href="/#services">Services</a>
+    <a href="/about.html">About</a>
+    <a href="/faq.html">FAQs</a>
+    <a href="/contact.html">Contact</a>
+    <a class="btn btn-primary" href="/contact.html">Enquire about a shoot</a>
+  </nav>
 </header>
-
-<section class="section" style="padding-bottom:64px;">
+<main id="main">
   <div class="wrap">
-  <div class="contact-band">
-    <h2>Let's talk cars</h2>
-    <p>Based in Perth — happy to travel for the right build.</p>
-    <div class="contact-links">
-      <a class="btn-primary" href="mailto:osmedia1@outlook.com?subject=Shoot Enquiry">Email OS Media</a>
-      <a class="btn-secondary" href="https://instagram.com/0s.media" target="_blank" rel="noopener">Instagram</a>
+    <div class="page-intro">
+      <h1 class="display enter">Get in <span class="accent">touch</span></h1>
+      <p class="lede enter enter-2">Tell Owen about the car and the shoot you're after, and he'll reply to lock in a time.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="form" id="enquiry" novalidate>
+        <div class="two">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="f-car">The car</label>
+            <input id="f-car" name="car" placeholder="e.g. 2019 Mustang GT" maxlength="100" aria-describedby="e-car" required>
+            <span class="error" id="e-car" role="alert"></span>
+          </div>
+        </div>
+        <fieldset class="field" aria-describedby="e-type">
+          <legend>What kind of shoot</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="Car meet coverage"><span>Car meet</span></label>
+            <label class="chip"><input type="radio" name="type" value="Private shoot"><span>Private shoot</span></label>
+            <label class="chip"><input type="radio" name="type" value="Photos for selling"><span>Photos for selling</span></label>
+            <label class="chip"><input type="radio" name="type" value="Dealership work"><span>Dealership</span></label>
+          </div>
+          <span class="error" id="e-type" role="alert"></span>
+        </fieldset>
+        <div class="two">
+          <div class="field">
+            <label for="f-when">When <span class="hint">(optional)</span></label>
+            <input id="f-when" name="when" placeholder="e.g. a Saturday in March" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="f-where">Where <span class="hint">(optional)</span></label>
+            <input id="f-where" name="where" placeholder="Suburb or area" maxlength="80">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-more">Anything else <span class="hint">(optional)</span></label>
+          <textarea id="f-more" name="more" maxlength="1500" placeholder="Mods worth showing off, the look you're after, where the photos will be used"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email Owen</button>
+        <p class="form-note">This opens your email app with everything filled in, ready to send. No email app on this phone? Copy the address instead, or message Owen on Instagram.</p>
+        <div class="sent" id="sent" role="status">
+          <strong>Your email app should be open now.</strong>
+          <p>If it didn't open, copy the address on this page and paste it into your email, or message Owen on Instagram.</p>
+        </div>
+      </form>
+
+      <aside class="direct">
+        <div>
+          <h2>Email directly</h2>
+          <div class="email-row">
+            <a href="mailto:osmedia1@outlook.com?subject=Shoot%20enquiry">osmedia1@outlook.com</a>
+            <button class="copy-btn" type="button" id="copyEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+          </div>
+        </div>
+        <div>
+          <h2>Instagram</h2>
+          <a class="btn btn-secondary" href="https://instagram.com/0s.media" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg> @0s.media</a>
+        </div>
+        <div>
+          <h2>Good to know</h2>
+          <ul class="facts-list">
+            <li>Based in Perth and covering the metro area. Happy to travel for the right car.</li>
+            <li>Edited photos usually arrive within a few days to a week.</li>
+            <li>Dealerships can start with a trial shoot.</li>
+          </ul>
+        </div>
+      </aside>
     </div>
   </div>
-     </div>
-</section>
-
-<footer>
+</main>
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">OS <span>MEDIA</span></div>
-        <p class="footer-desc">Automotive photography by Owen Smith — car meets, private shoots and dealership content across Perth, WA.</p>
+        <a class="brand" href="/" aria-label="OS Media home"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 20 L14 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round"/><path d="M10 20 L22 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/><path d="M18 20 L30 4" stroke="#D4A537" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/></svg>OS <span>Media</span></a>
+        <p>Car photography by Owen Smith. Meets, private shoots and photos for selling, around Perth.</p>
       </div>
       <div>
-        <div class="footer-col-title">Company</div>
+        <div class="footer-title">Pages</div>
         <ul class="footer-links">
-          <li><a href="about.html">About</a></li>
-          <li><a href="faq.html">FAQs</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/gallery.html">Work</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/faq.html">FAQs</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <div class="footer-col-title">Legal</div>
+        <div class="footer-title">Legal</div>
         <ul class="footer-links">
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div>&copy; <span class="copy-year">2026</span> OS Media — Owen Smith · ABN 49 778 330 676</div>
-      <script>document.querySelectorAll('.copy-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });</script>
-      <div>Perth, WA</div>
+    <div class="footer-bottom meta">
+      <span>&copy; <span class="copy-year">2027</span> OS Media, Owen Smith. <span class="nw">ABN 49 778 330 676</span></span>
+      <span>Perth, Western Australia</span>
     </div>
   </div>
 </footer>
+<script src="/assets/site.js"></script>
 <script>
-  let mobileMenuJustOpened = false;
-  function toggleMobileMenu(){
-    const isOpening = !document.getElementById('mobileMenu').classList.contains('open');
-    document.getElementById('hamburgerBtn').classList.toggle('open');
-    document.getElementById('mobileMenu').classList.toggle('open');
-    if (isOpening) {
-      mobileMenuJustOpened = true;
-      setTimeout(() => { mobileMenuJustOpened = false; }, 400);
-    }
+  // The form writes the email for them: no server, nothing stored. It checks
+  // the two things Owen needs, then opens their mail app with the rest filled in.
+  function buildMailto(lines, car){
+    return 'mailto:osmedia1@outlook.com?subject=' + encodeURIComponent('Shoot enquiry: ' + car) + '&body=' + encodeURIComponent(lines.join('\n'));
   }
-  function closeMobileMenu(){
-    document.getElementById('hamburgerBtn').classList.remove('open');
-    document.getElementById('mobileMenu').classList.remove('open');
-  }
-  window.addEventListener('scroll', () => {
-    if (mobileMenuJustOpened) return;
-    if (document.getElementById('mobileMenu').classList.contains('open')) {
-      closeMobileMenu();
-    }
-  }, { passive: true });
+  (function () {
+    const form = document.getElementById('enquiry');
+    const car = document.getElementById('f-car');
+    const show = (id, msg) => { document.getElementById(id).textContent = msg; };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const v = n => (form.elements[n] ? String(form.elements[n].value || '').trim() : '');
+      const type = (form.querySelector('input[name="type"]:checked') || {}).value || '';
+      let ok = true;
+      show('e-car', ''); show('e-type', ''); car.removeAttribute('aria-invalid');
+      if (!v('car')) { show('e-car', 'Add the car so Owen knows what he\'s shooting.'); car.setAttribute('aria-invalid', 'true'); ok = false; }
+      if (!type) { show('e-type', 'Pick the kind of shoot.'); ok = false; }
+      if (!ok) { (v('car') ? form.querySelector('input[name="type"]') : car).focus(); return; }
+      const lines = [
+        'Hi Owen,', '',
+        'Car: ' + v('car'),
+        'Shoot: ' + type,
+        v('when') ? 'When: ' + v('when') : null,
+        v('where') ? 'Where: ' + v('where') : null,
+        v('more') ? '\n' + v('more') : null,
+        '', 'Thanks,', v('name') || null
+      ].filter(l => l !== null);
+      window.location.href = buildMailto(lines, v('car'));
+      document.getElementById('sent').classList.add('show');
+    });
 
+    const copy = document.getElementById('copyEmail');
+    copy.addEventListener('click', function () {
+      const label = copy.querySelector('span');
+      const done = () => { copy.classList.add('done'); label.textContent = 'Copied'; setTimeout(() => { copy.classList.remove('done'); label.textContent = 'Copy'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText('osmedia1@outlook.com').then(done, () => prompt('Copy this address:', 'osmedia1@outlook.com'));
+      else prompt('Copy this address:', 'osmedia1@outlook.com');
+    });
+  })();
 </script>
 </body>
 </html>

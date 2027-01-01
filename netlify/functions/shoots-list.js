@@ -15,6 +15,7 @@ const shoots = manifest.map(shoot => ({
   photos: shoot.photoKeys.map(key => `/.netlify/functions/photo?key=${encodeURIComponent(key)}`),
   photoKeys: shoot.photoKeys,
   featuredPhotos: shoot.featuredPhotos || [],
+  homePhoto: shoot.homePhoto || null,
   hidden: shoot.hidden || false,
   archived: shoot.archived || false
 }));

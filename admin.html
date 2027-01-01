@@ -410,6 +410,13 @@
   }
   .cover-star-btn:hover{ border-color:var(--amber); color:var(--amber); }
   .cover-star-btn.is-cover{ background:var(--amber); border-color:var(--amber); color:var(--asphalt); }
+  .home-btn{
+    min-height:44px; padding:0 12px; border-radius:8px; border:1px solid var(--line); background:transparent;
+    color:var(--chrome-dim); font:inherit; font-size:12px; text-align:left; cursor:pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .home-btn:hover{ border-color:var(--amber); color:var(--amber); }
+  .home-btn.is-home{ background:var(--amber); border-color:var(--amber); color:var(--asphalt); font-weight:600; }
   .edit-photo-controls-row{ padding:8px 10px 10px; display:flex; flex-direction:column; gap:6px; }
   .edit-photo-controls-row label{
     display:flex; align-items:center; gap:7px; margin:0; font-weight:400; font-size:11.5px; color:var(--chrome-dim);
@@ -602,7 +609,7 @@
         <input type="date" id="editDate">
 
         <label>Photos</label>
-        <div class="edit-photo-hint"><span class="hint-mouse">Drag a photo to reorder.</span><span class="hint-touch">Use the arrows to reorder.</span> Pick a cover, tick homepage photos, or delete. Then Save changes.</div>
+        <div class="edit-photo-hint"><span class="hint-mouse">Drag a photo to reorder.</span><span class="hint-touch">Use the arrows to reorder.</span> Pick a cover (the star), choose the one photo for the top of the home page, or delete. Then Save changes.</div>
         <div class="edit-photo-grid" id="editPhotoList" ondragover="handleGridDragOver(event)"></div>
 
         <label for="editAddPhotos">Add more photos</label>
@@ -1037,6 +1044,7 @@
     const flags = [];
     if (shoot.hidden) flags.push('Hidden');
     if (shoot.archived) flags.push('Archived');
+    if (shoot.homePhoto) flags.push('Home photo');
     const isSelected = selectedIds.has(shoot.id);
     return `
       <div class="shoot-tile ${shoot.archived ? 'is-archived' : ''} ${isSelected ? 'is-selected' : ''}" data-id="${esc(shoot.id)}" onclick="${selectMode ? `event.stopPropagation();document.getElementById('cb-${esc(shoot.id)}').click();` : `openEditShoot('${esc(shoot.id)}')`}">
@@ -1082,6 +1090,7 @@
     document.getElementById('editTitle').value = shoot.title;
     document.getElementById('editDate').value = shoot.date;
     editSnapshot = editState(shoot);
+    editHomeAtOpen = shoot.homePhoto || null;
     renderEditPhotoList(shoot);
     updateHideArchiveButtons(shoot);
 
@@ -1099,6 +1108,7 @@
       date: document.getElementById('editDate').value,
       coverPhoto: shoot.coverPhoto || null,
       featuredPhotos: shoot.featuredPhotos || [],
+      homePhoto: shoot.homePhoto || null,
       photoKeys: shoot.photoKeys
     });
   }
@@ -1135,10 +1145,7 @@
                   onclick="setEditCover('${key}')">&#9733;</button>
         </div>
         <div class="edit-photo-controls-row">
-          <label>
-            <input type="checkbox" ${(shoot.featuredPhotos || []).includes(key) ? 'checked' : ''} onclick="toggleEditFeatured('${key}', this.checked)" />
-            Homepage
-          </label>
+          <button type="button" class="home-btn${key === shoot.homePhoto ? ' is-home' : ''}" aria-pressed="${key === shoot.homePhoto}" onclick="toggleHomePhoto('${key}')">${key === shoot.homePhoto ? '&#10003; Home page photo' : 'Use on home page'}</button>
           <div class="move-btns">
             <button type="button" aria-label="Move photo earlier" onclick="movePhoto('${key}', -1)" ${i === 0 ? 'disabled' : ''}>&#8249;</button>
             <button type="button" aria-label="Move photo later" onclick="movePhoto('${key}', 1)" ${i === last ? 'disabled' : ''}>&#8250;</button>
@@ -1256,6 +1263,22 @@
       const isCover = card.dataset.key === key;
       btn.classList.toggle('is-cover', isCover);
       btn.title = isCover ? 'Cover photo' : 'Set as cover photo';
+    });
+  }
+
+  // One photo across ALL shoots sits at the top of the home page. Tapping it
+  // again takes it off (the home page then uses the newest shoot's cover).
+  let editHomeAtOpen = null;
+  function toggleHomePhoto(key) {
+    const shoot = allShoots.find(s => s.id === editingShootId);
+    shoot.homePhoto = shoot.homePhoto === key ? null : key;
+    document.querySelectorAll('#editPhotoList .edit-photo-card').forEach(card => {
+      const btn = card.querySelector('.home-btn');
+      if (!btn) return;
+      const on = card.dataset.key === shoot.homePhoto;
+      btn.classList.toggle('is-home', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.innerHTML = on ? '&#10003; Home page photo' : 'Use on home page';
     });
   }
 
@@ -1402,7 +1425,8 @@
           date,
           coverPhoto: shoot.coverPhoto,
           featuredPhotos: shoot.featuredPhotos,
-          photoKeys: shoot.photoKeys
+          photoKeys: shoot.photoKeys,
+          ...((shoot.homePhoto || null) !== editHomeAtOpen ? { homePhoto: shoot.homePhoto || null } : {})
         })
       });
 
@@ -1411,6 +1435,9 @@
         // Keep the list on this page in step with what was saved, so going
         // back shows the new name and date straight away.
         if (data.shoot) Object.assign(shoot, data.shoot);
+        // Picking a home photo here clears it from the other shoots on the server.
+        if (shoot.homePhoto) allShoots.forEach(s => { if (s !== shoot) s.homePhoto = null; });
+        editHomeAtOpen = shoot.homePhoto || null;
         editSnapshot = editState(shoot);
         btn.textContent = '✓ Saved!';
         btn.style.background = '#4CAF50';
